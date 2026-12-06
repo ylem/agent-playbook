@@ -1,0 +1,8 @@
+# Flutter gates for the orchestrator / CI quick check. Same order as CI.
+gates:
+  - { name: pub-lockfile, cmd: flutter pub get --enforce-lockfile, timeout_min: 15 }
+  - { name: format,       cmd: dart format --output=none --set-exit-if-changed ., timeout_min: 10 }
+  - { name: analyze,      cmd: flutter analyze, heavy: true, timeout_min: 30 }
+  - { name: test,         cmd: flutter test, heavy: true, timeout_min: 40 }
+  # Mutation testing: changed files only, high-risk tickets only; whole-project runs are too slow to act on.
+  # - { name: mutation, cmd: <your mutation tool> --changed-since origin/main, heavy: true, only_risk: [high], timeout_min: 60 }

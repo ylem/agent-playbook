@@ -1,0 +1,6 @@
+# Copy to brain/banned_terms.txt (private, gitignored) and list, one
+# case-insensitive regex per line, the names that must never reach the public
+# kit: employers, brands, clients, colleagues, ticket prefixes, app ids.
+# check_kit.py reads brain/banned_terms.txt if it exists.
+\bacme\s?corp\b
+\bPROJ-\d{3,}\b

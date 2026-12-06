@@ -1,0 +1,32 @@
+# Parallel-run config: one brief/ticket = one branch + one worktree + one worker.
+# Gates come from your packs (packs/<pack>/project-kit/gates.yaml); paste them below.
+version: 1
+repo: <repo-name>
+base_branch: <main|dev>
+branch_pattern: "feature/{ticket}-{slug}"
+# Never a sibling of the repo if secrets live next to it.
+worktree_root: ~/Projects/ai-worktrees/<repo-name>
+state_root: ~/.ai-studio/<repo-name>
+bootstrap: []          # e.g. unlock secrets check, dependency install
+gates: []              # paste from the pack(s); same order as CI quick check
+limits:
+  max_developers: 2    # start with 2–3; the limit is your review time
+  heavy_jobs: 1
+  max_fix_rounds: 2
+# A diff touching these is reverted and recorded as a finding.
+protected_paths:
+  - ".github/**"
+  - "**/*.lock"
+  - ".claude/settings.json"
+  - ".ai-studio/**"
+# Reviewer is always a different vendor from the developer.
+reviewers:
+  - { developer_model: "^claude-", use: { cli: codex } }
+  - { developer_model: "^(gpt-|o[0-9]|codex)", use: { cli: claude } }
+risk_tiers:
+  low:    { ai_review: false, human_review: true }
+  medium: { ai_review: true,  human_review: true }
+  high:   { ai_review: true,  human_review: true }
+pr:
+  draft: true          # never merges; a person decides
+  labels: [ai-generated]

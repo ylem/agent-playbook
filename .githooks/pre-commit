@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Kit lint before every commit (AGENTS.md rule 7). Enable once: git config core.hooksPath .githooks
+exec python3 "$(git rev-parse --show-toplevel)/scripts/check_kit.py"

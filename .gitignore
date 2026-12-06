@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.pyc
+# eval run output can be large; keep summaries (results/*.md), drop raw runs
+core/evals/**/results/raw/
+packs/**/evals/**/results/raw/
+.env
+.env.*
+
+# Personal and work content: never in this public repo.
+# brain/ is created from core/templates/brain; version it in its own private repo if you like.
+/brain/
+/briefs/**/*.md
+!/briefs/README.md
+/handoffs/*.md
+!/handoffs/README.md

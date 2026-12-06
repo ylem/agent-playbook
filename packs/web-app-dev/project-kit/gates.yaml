@@ -1,0 +1,8 @@
+# npm gates for the orchestrator / CI quick check. Keep the same order as CI.
+gates:
+  - { name: install,   cmd: npm ci, timeout_min: 10 }
+  - { name: lint,      cmd: npm run lint, timeout_min: 5 }
+  - { name: typecheck, cmd: npm run typecheck, timeout_min: 5 }
+  - { name: codegen,   cmd: npm run graphql-codegen, timeout_min: 5 }   # drop if unused
+  - { name: build,     cmd: npm run build, heavy: true, timeout_min: 10 }
+  - { name: test,      cmd: npm test, heavy: true, timeout_min: 15 }     # add-test-harness if missing

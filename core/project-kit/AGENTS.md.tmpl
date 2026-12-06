@@ -1,0 +1,34 @@
+# AGENTS.md
+
+Guidance for every AI agent working in this repository (Claude Code reads it
+through CLAUDE.md; Codex, Antigravity and others read it directly). Shared
+guidance goes here or in `.claude/rules/`, never only in CLAUDE.md.
+
+## Project overview
+<!-- What this is, who uses it, the 3–5 things a newcomer must know. -->
+
+## Commands
+```bash
+# install / run / lint / typecheck / test / build — the exact commands
+```
+
+## Architecture rules
+<!-- Layers, boundaries, where things live. Keep to invariants, not tutorials. -->
+
+## Testing expectations
+- Check for existing tests before changing behaviour; add or update tests with it.
+- "Done" = the commands above pass, plus the brief's "Check your work".
+
+## Rules and lessons
+- `.claude/rules/` holds one file per invariant (see `lessons-learned-process.md`).
+  Read the ones whose `paths` match what you touch.
+
+## What agents may decide alone / must ask
+- Alone: edits on a branch or worktree, running read-only commands and tests.
+- Ask first: push, PRs, comments, deploys, store or API submissions, deleting
+  files or data, secrets, anything that spends money or reaches a customer.
+
+## Orchestrated runs (when this checkout is a worker worktree)
+- Implement only the brief you were given, inside the paths it owns.
+- Do not commit, push, create worktrees or switch branches; the manager does.
+- End with: files changed, checks run, known risks. Do not declare it mergeable.
