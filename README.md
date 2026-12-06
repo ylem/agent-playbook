@@ -1,4 +1,4 @@
-# better_ai_work
+# agent-playbook
 
 A plain-file setup for working with AI coding agents (Claude Code, Codex,
 Antigravity, cloud bots): a way to **brief** them, a **memory** they read,
@@ -55,8 +55,8 @@ Requirements: git, Python 3.10+, Node 18+ (for the Shopify check), and
 Claude Code. Other tools work through `AGENTS.md`.
 
 ```bash
-git clone https://github.com/ylem/better_ai_work.git ~/Projects/better_ai_work
-cd ~/Projects/better_ai_work
+git clone https://github.com/ylem/agent-playbook.git ~/Projects/agent-playbook
+cd ~/Projects/agent-playbook
 
 # 1. Link it into ~/.claude and create your private brain/ (dry run first; never overwrites)
 scripts/install.sh
@@ -64,7 +64,7 @@ scripts/install.sh --apply
 
 # 2. Fill in the brain: paste core/prompts/interview.md into your agent
 #    (25 questions, one at a time). brain/ is gitignored; to version it,
-#    make it its own private repo: cd brain && git init
+#    make it its own private repo (e.g. agent-playbook-brain): cd brain && git init
 
 # 3. Add it to a project (dry run first; existing files get a *.kit-new beside them)
 scripts/adopt.sh ~/code/my-app --pack web-app-dev --pack shopify

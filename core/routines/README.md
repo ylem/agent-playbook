@@ -15,7 +15,7 @@ right ten times in a row, it may run without me (record that in
   Claude "create a scheduled task" with the prompt from the routine file. A
   run that needs local files must be set to require this computer.
 - **Local cron + Claude Code CLI** (laptop must be awake):
-  `0 23 * * * cd ~/Projects/better_ai_work_style && claude -p "$(cat core/routines/nightly-review.md | sed -n '/^```prompt/,/^```/p' | sed '1d;$d')" >> ~/.ai-routines.log 2>&1`
+  `0 23 * * * cd ~/Projects/agent-playbook && claude -p "$(cat core/routines/nightly-review.md | sed -n '/^```prompt/,/^```/p' | sed '1d;$d')" >> ~/.ai-routines.log 2>&1`
 
 Connect tools one at a time, read-only first, with a small test task after each.
 Passwords and keys stay in the tool's vault, never in a prompt.
